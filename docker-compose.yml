@@ -9,12 +9,18 @@ services:
       # - PMA_HOST=host.docker.internal
       - PMA_HOST=172.17.0.1       # IP host dari sudut pandang container
       - PMA_PORT=3306
-      - PMA_USER=docker             # Ganti jika perlu
+      - PMA_USER=docker
       - PMA_PASSWORD=password
-      - UPLOAD_LIMIT=10M
+      - UPLOAD_LIMIT=100M      # <= naikin limit upload (upload_max_filesize & post_max_size)
+    volumes:
+      - pma_sessions:/sessions                 # <= persist sesi
+      - ./phpmyadmin-php.ini:/usr/local/etc/php/conf.d/phpmyadmin.ini:ro  # <= opsi timeout/mem
     networks:
       - default
 
 networks:
   default:
     name: phpmyadmin-net
+
+volumes:
+  pma_sessions:
